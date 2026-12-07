@@ -37,7 +37,8 @@ function fraisLivraison(montant, ville) {
   if (frais === undefined) {
     throw new Error("Ville non desservie");
   }
-  return montant >= 1000 ? 0 : frais;
+  const SEUIL_LIVRAISON_GRATUITE = 1000;
+  return montant >= SEUIL_LIVRAISON_GRATUITE ? 0 : frais;
 }
 
 // Total à payer : sous-total, moins les remises, plus la livraison
